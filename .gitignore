@@ -11,3 +11,5 @@ Wattlah_repo_week3/
 .venv/
 data/raw/*.json
 data/raw/*.js
+
+.env

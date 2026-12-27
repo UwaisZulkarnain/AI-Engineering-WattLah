@@ -1,3 +1,6 @@
 pypdf==5.9.0
 pandas
 pytest
+requests
+python-dotenv
+ipykernel
