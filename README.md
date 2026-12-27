@@ -71,11 +71,28 @@ Source files are not committed. Download them from the URLs above into `data/raw
 - **Text: GO WITH CONDITIONS.** The four 600 kWh chunks are dated to the period they are true for; English text now exists for every month. Condition: RAI3 parity is still to be measured once retrieval is built.
 - **Still open:** 2027 protection threshold (shown as two labelled scenarios); public republication rights; S06 eligibility table kept as `needs_review`.
 
+## Model Selection
+
+**Week 5 decision, 27 December 2026** ([full record](docs/week5_model_selection_decision_record.md), [PDF](docs/week5_model_selection_decision_record.pdf)). I tested 11 models on the same 10 questions, 5 in BM and 5 in English.
+
+| Role | Model | Average score | p90 latency | Cost per 100 questions | Status |
+|---|---|---|---|---|---|
+| Main | `openai/gpt-oss-120b` on Groq | 0.95 | 0.79 s | US$0.025 | Selected for Week 6 integration |
+| Runner-up | `ilmu-mini-v3.3` (ILMU) | 0.92 | 0.97 s | RM0.025 | Tested, two checks unresolved |
+| Offline | `qwen3.5:4b` on device | 0.90 | 13.85 s on my laptop | RM0 | Provisional |
+
+- **Test status:** 170 answers in the final file, 0 failed calls. Evidence is pasted in by hand, so retrieval is not tested yet. Ten questions is a small test, so 0.95 against 0.92 is not a real difference.
+- **Evidence:** [test set](evaluation/week5_private_eval.json), [answers, scores and reasons](evaluation/week5_evaluation_results.csv), [run settings](evaluation/week5_run_config.json), [notebook](notebooks/week5_model_selection.ipynb).
+- **Still open:** ILMU storage setting and end-user terms; Qwen 4B speed on a phone; the Personal Data Filter before any real user; Groq's rate limits; the December 2026 AFA rate.
+
+To rerun: add `GROQ_API_KEY` and `ILMU_API_KEY` to `.env`, start Ollama, then run the notebook. Keys are never saved or committed.
+
 ## Repository Structure
 
 ```
 docs/                       lab reports, scope, architecture (V1 and V2) and pipeline diagrams
 docs/week4_evidence/        Week 4 audit evidence; rereview/ holds the 22 Nov 2026 re-review
+docs/week5_evidence/        Week 5 provider settings evidence
 data/raw/                   source registry and curated tables (source files downloaded locally, not committed)
 data/processed/             Week 3 prepared chunks and tables (kept as the Week 3 record)
 data/pipeline_v1/           Week 3 pipeline runs with their manifests
@@ -86,8 +103,8 @@ src/calculator.py           deterministic bill calculator (TNB's published metho
 src/quality_gate.py         provenance, rule completeness, reference bills and coverage checks
 src/week4_audit.py          reproduces the Week 4 audit counts on the Week 3 data
 tests/                      calculator tests
-notebooks/                  Colab notebooks (week3_pipeline.ipynb)
-evaluation/                 test sets and results (reference_bills.csv)
+notebooks/                  week3_pipeline.ipynb (Colab), week5_model_selection.ipynb (local)
+evaluation/                 test sets and results (reference_bills.csv, week5_*)
 prompts/                    system and task prompts
 ```
 
@@ -102,3 +119,4 @@ Run order: `python src/pipeline_v2.py`, then `python src/quality_gate.py`, then 
 | W3 | V1 data pipeline: ingestion, cleaning, chunking, verified rate table, lineage | `notebooks/week3_pipeline.ipynb`, `docs/week3_*`, `data/` | ✅ |
 | W4 | Data quality and bias audit | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md) | ✅ |
 | W4 follow-up | Data fixes from the audit, V2 pipeline, calculator, reference bills, Week 2 v1.1, V2 architecture | `data/pipeline_v2/`, `src/`, `evaluation/`, [`docs/architecture_v2.png`](docs/architecture_v2.png) | ✅ |
+| W5 | Model selection: 11 models tested, decision record, ADR10 | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), `evaluation/week5_*`, `notebooks/week5_model_selection.ipynb` | ✅ |

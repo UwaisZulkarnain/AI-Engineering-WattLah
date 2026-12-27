@@ -1,6 +1,6 @@
 # Week 2 Architecture Decisions and Traceability: WattLah
 
-Version: 1.2 (22 November 2026). Changes are listed at the end.
+Version: 1.3 (27 December 2026). Changes are listed at the end.
 Requirement IDs refer to [week2_requirements.md](week2_requirements.md); evaluation criteria to [week2_evaluation_criteria.md](week2_evaluation_criteria.md).
 
 ## 1. Starting Point: Simplest Architecture (C1)
@@ -43,7 +43,7 @@ Editable source: [week2_architecture_v1.drawio](week2_architecture_v1.drawio)
 | WattLah Application | Application / interface | Chat interface, session notice, billing period check, coordinates the request | FR4, FR6, FR8 |
 | Personal Data Filter | Control | Removes identifiers before anything leaves the application or is logged | RAI4 |
 | Scope / Safety Control | Control | Detects out of scope requests; returns refusal and referral | FR7, RAI5 |
-| Language Model Service | AI capability | Understands the question, requests calculations, writes the answer from retrieved passages and calculator output only. Runs as a local open model, with a free-tier cloud model as fallback (ADR9) | FR2, FR3, FR6, RAI2, RAI3 |
+| Language Model Service | AI capability | Understands the question, requests calculations, writes the answer from retrieved passages and calculator output only. Runs as an open model on a cloud provider, with a small local model as the offline backup (ADR10) | FR2, FR3, FR6, RAI2, RAI3 |
 | Date Aware Retrieval | AI capability | Finds passages from documents in force for the billing month | FR4, FR5, RAI1 |
 | Knowledge Source | Data / knowledge | Official tariff documents and notices, each tagged with issuer, date and effective period | FR2, FR5, NFR2 |
 | Bill Calculator Tool | Deterministic tool | Itemised bill for one billing period, split by calendar month as TNB does; change between two periods split by cause; two labelled results for 2027 | FR1, FR3, NFR1, RAI2 |
@@ -76,7 +76,8 @@ The Evaluation Point records every step. Source Update runs offline and never si
 | ADR6 | Language handling | FR6, RAI3 | (a) Separate BM and English pipelines; (b) translate to English, answer, translate back; (c) one bilingual path answering in the user's language | (c) One bilingual path, sources kept in their original language | BM quality depends on the model's own BM ability and is not guaranteed, so parity is measured (RAI3) rather than assumed. Model selection from Topic 3 onwards must be tested in BM, not English only. |
 | ADR7 | Protection threshold from 1 January 2027 | FR1, RAI1, RAI2 | (a) Assume the 800 kWh relief continues; (b) assume it ends (600 kWh), as TNB's calculator does; (c) compute both and label them | (c) Two labelled results until the government announces | Longer answers with two totals that may confuse some users. When the decision is published, one data row changes and the second result disappears (NFR5). |
 | ADR8 | Months with no declared AFA rate | FR1, RAI2 | (a) Use TNB's projected rate; (b) compute nothing and show the projection as a forecast | (b) No bill when usage is above the threshold in a month whose AFA rate is not declared; bills at or below the threshold need no AFA rate and are computed | Users above the threshold cannot estimate the current month until TNB declares the rate, usually around the 1st. No projected number is ever presented as a bill amount. |
-| ADR9 | Language model hosting | NFR3, NFR4, RAI3, RAI4 | (a) Paid cloud model API; (b) local open model only; (c) local open model with a free-tier cloud model as fallback | (c) Local first, free cloud fallback; the specific model is chosen by the BM and English parity test (RAI3) | Near zero cost, and nothing leaves the user's machine when the local model answers. Local models are smaller, so BM quality (RAI3) and latency (NFR3) must be proven. When the fallback is used, the redacted question, kWh, billing dates and public source text go to the provider, whose free tier may use prompts to improve its models and has rate limits. The Personal Data Filter runs before either path (ADR3). |
+| ADR9 (superseded by ADR10) | Language model hosting | NFR3, NFR4, RAI3, RAI4 | (a) Paid cloud model API; (b) local open model only; (c) local open model with a free-tier cloud model as fallback | (c) Local first, free cloud fallback; the specific model is chosen by the BM and English parity test (RAI3) | Near zero cost, and nothing leaves the user's machine when the local model answers. Local models are smaller, so BM quality (RAI3) and latency (NFR3) must be proven. When the fallback is used, the redacted question, kWh, billing dates and public source text go to the provider, whose free tier may use prompts to improve its models and has rate limits. The Personal Data Filter runs before either path (ADR3). |
+| ADR10 | Language model hosting, after the Week 5 test | NFR3, NFR4, RAI2, RAI3, RAI4 | (a) Local first, cloud fallback (ADR9); (b) cloud first, local as offline backup; (c) cloud only | (b) Cloud first: `openai/gpt-oss-120b` on Groq, with `ilmu-mini-v3.3` as the runner-up. Offline: `qwen3.5:4b`, provisional until it is timed on a phone | Every online question leaves the device and goes to a US provider, so the Personal Data Filter (ADR3) must work before real users. Users need internet for the best answers. If the offline model is too slow, offline mode shows the calculator and TNB text only. Evidence: [week5_model_selection_decision_record.md](week5_model_selection_decision_record.md). |
 
 ## 5. Initial Requirements Traceability Matrix
 
@@ -99,7 +100,7 @@ All evidence is stored in `evaluation/` as it is produced.
 
 - **Does each major component support a requirement or evaluation need?** Yes. Every component in Section 3 maps to at least one requirement, and every requirement maps to at least one component.
 - **Is any important data source, safety control or evaluation point missing?** Two known gaps, both accepted for V1: new official notices are found and added manually (NFR5 covers the update, not the discovery), and there is no memory across sessions, which V1 does not need.
-- **Has any technology or component been added that is not yet justified?** No. Components are named by capability only. Models, retrieval method, storage and interface framework are chosen from Topic 3 onwards; ADR9 (v1.2) sets how the language model is hosted.
+- **Has any technology or component been added that is not yet justified?** No. Components are named by capability only. Models, retrieval method, storage and interface framework are chosen from Topic 3 onwards; ADR10 (v1.3) sets how the language model is hosted.
 - **Is there a simpler architecture that could still satisfy the requirements?** Two simplifications were considered and rejected. Dropping the Scope / Safety Control and relying on model instructions would make RAI5 hard to test or enforce on its own (ADR4). Merging the Tariff Rate Table into the Knowledge Source would leave the calculator reading rates out of prose, which breaks the 100% target in NFR1 (ADR1).
 
 ## Reflection (Part C)
@@ -119,3 +120,9 @@ ADR1, the deterministic calculator, driven by FR1, NFR1 and RAI2. Letting the mo
 
 - **ADR9 added:** local open model first, free-tier cloud model as fallback.
 - **Language Model Service:** role updated for ADR9. WattLah Application row now says billing period check, matching ADR5.
+
+## Changes in Version 1.3 (27 December 2026)
+
+- **ADR10 added, ADR9 superseded:** the Week 5 test and the target users point to cloud first, with a local model as the offline backup. ADR9 stays in the table as a record.
+- **Language Model Service:** role updated for ADR10.
+- Older documents that mention ADR9 (Week 2 requirements, Week 4 report and the V2 diagram) keep their wording as dated records. ADR10 applies from this version. The diagram is redrawn in Week 6, when the model is connected.
