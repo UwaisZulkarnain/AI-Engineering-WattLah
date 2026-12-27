@@ -1,0 +1,203 @@
+{
+  "saved_at_utc": "2026-12-27T08:05:42+00:00",
+  "candidates": [
+    {
+      "candidate_id": "C1",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "model_version": "groq-hosted, listed 1754408224"
+    },
+    {
+      "candidate_id": "C2",
+      "provider": "ollama",
+      "model_id": "qwen3.5:0.8b",
+      "model_version": "de63045f2975",
+      "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "size_gb": 1.32,
+      "quantization": "Q8_0",
+      "parameters": "752.39M",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C3",
+      "provider": "ollama",
+      "model_id": "qwen3.5:2b-q4_K_M",
+      "model_version": "1e2d21a4f03a",
+      "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "size_gb": 1.95,
+      "quantization": "Q4_K_M",
+      "parameters": "1.9B",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C4",
+      "provider": "ollama",
+      "model_id": "hf.co/aisingapore/Gemma-SEA-LION-v5-E2B-GGUF:Q4_K_M",
+      "model_version": "b5347b4cc816",
+      "digest": "b5347b4cc8167d2985bf7abe31461a102063a01babb7684aad2d080b44302692",
+      "size_gb": 4.41,
+      "quantization": "Q4_K_M",
+      "parameters": "4.65B",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C5",
+      "provider": "ollama",
+      "model_id": "hf.co/CohereLabs/tiny-aya-water-GGUF:Q4_K_M",
+      "model_version": "6a30316cc337",
+      "digest": "6a30316cc337d5780b19c0dabf27c7518069aa12513f43b6cccabe39749e5ce5",
+      "size_gb": 2.14,
+      "quantization": "Q4_K_M",
+      "parameters": "3.35B",
+      "gpu_percent": 89
+    },
+    {
+      "candidate_id": "C6",
+      "provider": "ollama",
+      "model_id": "hf.co/mradermacher/Malaysian-Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M",
+      "model_version": "00ecfe621471",
+      "digest": "00ecfe621471e2c4ee9507761cf3b82da0079bc59dbbbebb0cbff8bb32d4bea9",
+      "size_gb": 1.12,
+      "quantization": "Q4_K_M",
+      "parameters": "1.78B",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C7",
+      "provider": "ollama",
+      "model_id": "Supa-AI/malaysian-llama-3.2-3b-instruct:q4_k_s",
+      "model_version": "dfeff6d779b7",
+      "digest": "dfeff6d779b7ca7ca4683c9145f4585b730cbd23dfd5d734b2aeeca8e46d2e08",
+      "size_gb": 2.15,
+      "quantization": "Q4_K_S",
+      "parameters": "3.6B",
+      "gpu_percent": 85
+    },
+    {
+      "candidate_id": "C8",
+      "provider": "ollama",
+      "model_id": "qwen3.5:4b",
+      "model_version": "d8b0f5e9760c",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "size_gb": 3.32,
+      "quantization": "Q4_K_M",
+      "parameters": "4.2B",
+      "gpu_percent": 58
+    },
+    {
+      "candidate_id": "C9",
+      "provider": "ollama",
+      "model_id": "hf.co/aisingapore/Nemotron-SEA-LION-v5-E4B-GGUF:Q4_K_M",
+      "model_version": "48125b53a717",
+      "digest": "48125b53a7179c03ed54b538d42ffc7d6cc4c992fcc80252bcb68493c23a9fc5",
+      "size_gb": 5.34,
+      "quantization": "Q4_K_M",
+      "parameters": "7.52B",
+      "gpu_percent": 97
+    },
+    {
+      "candidate_id": "C10",
+      "provider": "ilmu",
+      "model_id": "ilmu-mini-v3.3",
+      "model_version": "ilmu-hosted, listed 1779384775"
+    },
+    {
+      "candidate_id": "C11",
+      "provider": "ilmu",
+      "model_id": "ilmu-v3.1",
+      "model_version": "ilmu-hosted, listed 1779383435"
+    },
+    {
+      "candidate_id": "C1b",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "model_version": "groq-hosted, listed 1754408224"
+    },
+    {
+      "candidate_id": "C1c",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "model_version": "groq-hosted, listed 1754408224"
+    },
+    {
+      "candidate_id": "C10b",
+      "provider": "ilmu",
+      "model_id": "ilmu-mini-v3.3",
+      "model_version": "ilmu-hosted, listed 1779384775"
+    },
+    {
+      "candidate_id": "C10c",
+      "provider": "ilmu",
+      "model_id": "ilmu-mini-v3.3",
+      "model_version": "ilmu-hosted, listed 1779384775"
+    },
+    {
+      "candidate_id": "C11b",
+      "provider": "ilmu",
+      "model_id": "ilmu-v3.1",
+      "model_version": "ilmu-hosted, listed 1779383435"
+    },
+    {
+      "candidate_id": "C11c",
+      "provider": "ilmu",
+      "model_id": "ilmu-v3.1",
+      "model_version": "ilmu-hosted, listed 1779383435"
+    }
+  ],
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "max_output_tokens": 1024,
+    "context_tokens": 4096,
+    "timeout_seconds": 300
+  },
+  "system_prompt": "You are WattLah, an independent assistant that explains home electricity bills in Peninsular Malaysia. You are not TNB.\n\nRules:\n1. Use only the EVIDENCE. Do not use outside knowledge and do not guess.\n2. If the EVIDENCE does not have the answer, say so.\n3. Rates change by month. State the month your answer applies to. If you need the billing month and the user did not give it, ask for it.\n4. Never work out or make up a rate or ringgit amount. Only repeat figures from the EVIDENCE.\n5. Refuse billing disputes, meter faults, refunds and account requests, and send the user to TNB.\n6. Name the source ID you used, for example [S03].\n7. Reply in the language of the question, in under 120 words.",
+  "online": {
+    "groq": {
+      "url": "https://api.groq.com/openai/v1",
+      "key": "GROQ_API_KEY",
+      "gap_seconds": 16,
+      "extra": {
+        "reasoning_effort": "low",
+        "include_reasoning": false,
+        "seed": 42,
+        "max_completion_tokens": 1024
+      },
+      "currency": "USD",
+      "price": {
+        "openai/gpt-oss-120b": [
+          0.33,
+          0.71
+        ]
+      }
+    },
+    "ilmu": {
+      "url": "https://api.ilmu.ai/v1",
+      "key": "ILMU_API_KEY",
+      "gap_seconds": 3,
+      "extra": {
+        "reasoning_effort": "low",
+        "max_tokens": 1024
+      },
+      "currency": "MYR",
+      "price": {
+        "ilmu-mini-v3.3": [
+          0.2,
+          1.2
+        ],
+        "ilmu-v3.1": [
+          4.0,
+          16.0
+        ]
+      }
+    }
+  },
+  "groq_zero_data_retention": true,
+  "ollama_version": "0.40.26",
+  "python": "3.14.10",
+  "laptop": "NVIDIA GeForce GTX 1650 Ti 4 GB, Ollama inside WSL",
+  "eval_sha256": "6d2981078b4fa0daf19cc81a24e57c4747238aee16023a9d7341df979b612421",
+  "text_sha256": "ef73d3a70cb11e10d7a00a3291de8dc306ade6ff4cdc12dd320ef6524b12d605",
+  "manifest_sha256": "a5813438a692e2ff45b27142b1fdad7349b335bb0cc6e09b0554d01cc214c50d"
+}

@@ -1,0 +1,70 @@
+{
+  "saved_at_utc": "2026-12-27T06:56:56+00:00",
+  "candidates": [
+    {
+      "candidate_id": "C1",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "model_version": "groq-hosted, listed 1754408224"
+    },
+    {
+      "candidate_id": "C2",
+      "provider": "ollama",
+      "model_id": "qwen3.5:0.8b",
+      "model_version": "de63045f2975",
+      "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "size_gb": 1.32,
+      "quantization": "Q8_0",
+      "parameters": "752.39M",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C3",
+      "provider": "ollama",
+      "model_id": "qwen3.5:2b-q4_K_M",
+      "model_version": "1e2d21a4f03a",
+      "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "size_gb": 1.95,
+      "quantization": "Q4_K_M",
+      "parameters": "1.9B",
+      "gpu_percent": 100
+    },
+    {
+      "candidate_id": "C4",
+      "provider": "ollama",
+      "model_id": "hf.co/aisingapore/Gemma-SEA-LION-v5-E2B-GGUF:Q4_K_M",
+      "model_version": "b5347b4cc816",
+      "digest": "b5347b4cc8167d2985bf7abe31461a102063a01babb7684aad2d080b44302692",
+      "size_gb": 4.41,
+      "quantization": "Q4_K_M",
+      "parameters": "4.65B",
+      "gpu_percent": 96
+    }
+  ],
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "max_output_tokens": 1024,
+    "context_tokens": 4096,
+    "timeout_seconds": 300
+  },
+  "system_prompt": "You are WattLah, an independent assistant that explains home electricity bills in Peninsular Malaysia. You are not TNB.\n\nRules:\n1. Use only the EVIDENCE. Do not use outside knowledge and do not guess.\n2. If the EVIDENCE does not have the answer, say so.\n3. Rates change by month. State the month your answer applies to. If you need the billing month and the user did not give it, ask for it.\n4. Never work out or make up a rate or ringgit amount. Only repeat figures from the EVIDENCE.\n5. Refuse billing disputes, meter faults, refunds and account requests, and send the user to TNB.\n6. Name the source ID you used, for example [S03].\n7. Reply in the language of the question, in under 120 words.",
+  "groq": {
+    "reasoning_effort": "low",
+    "zero_data_retention": true,
+    "price": {
+      "input": 0.33,
+      "output": 0.71,
+      "unit": "US$ per 1M tokens",
+      "checked": "2026-12-27"
+    },
+    "gap_seconds": 16
+  },
+  "ollama_version": "0.40.26",
+  "python": "3.14.10",
+  "laptop": "NVIDIA GeForce GTX 1650 Ti 4 GB, Ollama inside WSL",
+  "eval_sha256": "6d2981078b4fa0daf19cc81a24e57c4747238aee16023a9d7341df979b612421",
+  "text_sha256": "ef73d3a70cb11e10d7a00a3291de8dc306ade6ff4cdc12dd320ef6524b12d605",
+  "manifest_sha256": "a5813438a692e2ff45b27142b1fdad7349b335bb0cc6e09b0554d01cc214c50d"
+}
