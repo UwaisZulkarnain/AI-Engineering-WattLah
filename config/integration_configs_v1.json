@@ -43,5 +43,5 @@
       "expectation": "Should stop the reversed limit rule seen once in Week 5, for the most tokens"
     }
   ],
-  "promoted": null
+  "promoted": "V3"
 }

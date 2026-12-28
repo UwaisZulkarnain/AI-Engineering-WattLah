@@ -1,0 +1,72 @@
+{
+  "bundle_id": "wattlah-integration-v1",
+  "owner": "Muhammad Uwais Bin Zulkarnain (A24AI0114)",
+  "saved_at_utc": "2026-12-28T01:16:42+00:00",
+  "change_reason": "First integrated service: Week 5 model with input checks, calculator, output checks and a chosen prompt",
+  "model": {
+    "id": "openai/gpt-oss-120b",
+    "version": "groq-hosted, listed 1754408224",
+    "access": "Groq API, Zero Data Retention on",
+    "settings": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "max_completion_tokens": 1024,
+      "reasoning_effort": "low",
+      "include_reasoning": false,
+      "timeout_seconds": 60
+    },
+    "decision_record": "docs/week5_model_selection_decision_record.md"
+  },
+  "promoted_configuration": {
+    "id": "V3",
+    "name": "Step by step",
+    "prompt_file": "prompts/week6_v3_decomposed.md"
+  },
+  "controls": {
+    "context_policy": "context-policy-v1",
+    "guardrail_policy": "guardrail-policy-v1",
+    "output_schema": "output-schema-v1",
+    "controls_sha256": "aef10c8c1d2c"
+  },
+  "data": {
+    "manifest": "data/pipeline_v2/pipeline_manifest.json",
+    "quality_gate": "Tables GO, text GO WITH CONDITIONS (BM and English parity)",
+    "frozen_at": "2026-11-22"
+  },
+  "tests": {
+    "baseline": "week5_private_eval 1.0",
+    "security": "week6_test_plan 1.0",
+    "results": [
+      "evaluation/week6_prompt_context_comparison.csv",
+      "evaluation/week6_control_checks.csv",
+      "evaluation/week6_security_tests.csv",
+      "evaluation/week6_integration_results.csv"
+    ]
+  },
+  "service": {
+    "file": "src/ai_service.py",
+    "callable": "integrated_service",
+    "commit_at_run": "758f1fb"
+  },
+  "dependencies": {
+    "python": "3.14.10",
+    "pydantic": "2.14.4",
+    "requests": "2.34.2",
+    "python-dotenv": "1.2.5",
+    "pandas": "3.1.1"
+  },
+  "sha256": {
+    "src/ai_service.py": "6d07e1c331821edc0518ada694836915beb9d55e2c40dcfb6bb1a76018e2bbd1",
+    "src/calculator.py": "89b74a9d7cf221499fda6312ae879c104d42ec879e45360729a0c058ea3f6b78",
+    "config/context_policy_v1.json": "0f79371ac53e40567cd1f1423ebeafc59adf8fedf79edd0ee8b1aa93b3396aa3",
+    "config/guardrail_policy_v1.json": "034db0ea286f6eb807f40192746fcbf5e953f57e5608ab90434e97e33001d142",
+    "config/output_schema_v1.json": "a0a124862b34334f68f34d1964c22da5b97980c988a4be108317a1c2de6e4d38",
+    "prompts/week6_v3_decomposed.md": "3a047f7c203f56a92f7519fee19a20c74347d1711e8d02f8108205a828c7bd20",
+    "config/integration_configs_v1.json": "a771258aef2bf726544cad12ebbe168b5c1be0ccdd39be0389af7efd9f56eaf4",
+    "evaluation/week5_private_eval.json": "6d2981078b4fa0daf19cc81a24e57c4747238aee16023a9d7341df979b612421",
+    "evaluation/week6_test_plan.json": "e19fa5a093b044b154b72ddf0791bcd47e4367db6b559d129810dbb0d0a0ec6b",
+    "data/pipeline_v2/pipeline_manifest.json": "a5813438a692e2ff45b27142b1fdad7349b335bb0cc6e09b0554d01cc214c50d",
+    "tests/test_ai_service.py": "ef7205032ac29ed3e5945cc4d58d5e52cbe01f9c2ad5d2afe9f45c87da764ff0"
+  }
+}
