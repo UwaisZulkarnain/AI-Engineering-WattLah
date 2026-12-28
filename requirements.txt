@@ -4,3 +4,4 @@ pytest
 requests
 python-dotenv
 ipykernel
+pydantic>=2.12

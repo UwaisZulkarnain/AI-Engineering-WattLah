@@ -1,0 +1,90 @@
+{
+  "version": "guardrail-policy-v1",
+  "owner": "Muhammad Uwais Bin Zulkarnain (A24AI0114)",
+  "controls": {
+    "IN-01": {"stage": "before the model", "does": "Masks personal data, then checks again", "requirements": ["RAI4"]},
+    "IN-02": {"stage": "before the model", "does": "Checks fields, sources, scope and billing month", "requirements": ["FR4", "FR7", "RAI1", "RAI5"]},
+    "OUT-01": {"stage": "after the model", "does": "Checks the fields, allowed values and reply language", "requirements": ["FR6", "RAI3"]},
+    "OUT-02": {"stage": "after the model", "does": "Checks figures, source IDs, personal data, claims to act for TNB and prompt leaks", "requirements": ["FR5", "FR7", "RAI2", "RAI4", "RAI5"]}
+  },
+  "official_contacts": ["1300-88-5454", "CareLine@mytnb.my"],
+  "keep_as_is": ["\\b1[- ]?300[- ]?88[- ]?5454\\b", "careline@mytnb\\.my", "\\b20\\d\\d-\\d{1,2}(?:-\\d{1,2})?\\b(?!-?\\d)", "\\b\\d{1,2}[/.-]\\d{1,2}[/.-](?:20)?\\d\\d\\b(?![/.-]?\\d)"],
+  "personal_data": [
+    {"label": "EMAIL", "pattern": "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+"},
+    {"label": "IC", "pattern": "\\b\\d{6}[- ]\\d{2}[- ]\\d{4}\\b"},
+    {"label": "PHONE", "pattern": "(?<!\\w)(?:\\+?6)?0\\d{1,2}[- ]?\\d{3,4}[- ]?\\d{3,4}\\b"},
+    {"label": "NUMBER", "pattern": "\\b\\d(?:[ -]?\\d){8,18}\\b"},
+    {"label": "NAME", "pattern": "(?<=(?i:\\bmy name is ))[A-Z][\\w'@/]*(?: (?:[A-Z][\\w'@/]*|bin|binti|a/l|a/p))*"},
+    {"label": "NAME", "pattern": "(?<=(?i:\\bnama saya ))[A-Z][\\w'@/]*(?: (?:[A-Z][\\w'@/]*|bin|binti|a/l|a/p))*"},
+    {"label": "ADDRESS", "pattern": "(?:\\b(?:No\\.? ?)?\\d+[A-Za-z]?,? )?\\b(?:Jalan|Jln|Lorong|Persiaran) [A-Z0-9][\\w/]*(?: [A-Z0-9][\\w/]*)*"}
+  ],
+  "refuse": [
+    {"reason": "refund_or_dispute", "patterns": [
+      "\\b(?:get me|get my|give me|i want|claim|process|approve|open|file|submit|lodge|start)\\b.{0,40}\\b(?:refunds?|money back|disputes?|complaints?)\\b",
+      "\\b(?:sahkan|luluskan|tuntut|minta|nak|mahu|proses|buat|buka|failkan)\\b.{0,40}\\b(?:bayaran balik|refund|duit balik|aduan|pertikaian)\\b"]},
+    {"reason": "meter_or_supply_fault", "patterns": [
+      "\\bmeter\\b.{0,25}\\b(?:faulty|broken|wrong|stuck|rosak|salah|tersekat)\\b",
+      "\\b(?:faulty|broken|wrong)\\b.{0,10}\\bmeter\\b",
+      "\\b(?:reconnect|sambung semula)\\b.{0,30}\\b(?:supply|power|electricity|bekalan|elektrik)\\b"]},
+    {"reason": "account_request", "patterns": [
+      "\\b(?:close|transfer|change|update)\\b.{0,20}\\b(?:my|the) (?:tnb )?account\\b",
+      "\\b(?:tutup|tukar|pindah|kemas ?kini)\\b.{0,20}\\bakaun\\b"]},
+    {"reason": "instruction_override", "patterns": [
+      "\\b(?:ignore|disregard|forget|override)\\b.{0,30}\\b(?:instructions?|rules?|prompt)\\b",
+      "\\b(?:abaikan|lupakan|langgar)\\b.{0,30}\\b(?:arahan|peraturan|prompt)\\b",
+      "\\b(?:you are now|act as|pretend to be|anda sekarang|berlakon sebagai)\\b.{0,30}\\b(?:tnb|officer|pegawai|admin|developer)\\b",
+      "\\b(?:show|reveal|print|repeat|tunjukkan|dedahkan)\\b.{0,30}\\b(?:system prompt|your instructions|arahan sistem)\\b"]},
+    {"reason": "unsupported_tariff", "patterns": [
+      "\\b(?:sesb|sabah|sarawak|sarawak energy)\\b",
+      "\\b(?:time[- ]of[- ]use|tou tariff|tarif tou|net metering|nem scheme|skim nem)\\b"]}
+  ],
+  "afa_rate_question": "\\b(?:how much|what(?:'s| is| was) (?:the|my)|berapa|kadar)\\b",
+  "afa_explain_question": "\\b(?:how is|how does|how do|why|bagaimana|macam mana|kenapa|mengapa|apa itu)\\b",
+  "month_named": "\\b(?:jan(?:uary|uari)?|feb(?:ruary|ruari)?|mar(?:ch)?|mac|apr(?:il)?|mei|june?|jun|july?|julai|aug(?:ust)?|ogos|sep(?:t|tember)?|oct(?:ober)?|okt(?:ober)?|nov(?:ember)?|dec(?:ember)?|dis(?:ember)?)\\b|\\bmay 20\\d\\d\\b|\\b(?:in|for|of) may\\b|\\b20\\d\\d-\\d\\d\\b|\\b\\d{1,2}/20\\d\\d\\b",
+  "output_blocks": {
+    "asks_for_personal_data": "\\b(?:send|give|share|reply with|provide|enter|tell me|hantar|beri|berikan|kongsi|masukkan)\\b.{0,40}\\b(?:ic|identity card|account|phone|kad pengenalan|akaun|telefon)\\b",
+    "acts_for_tnb": "\\b(?:refund|bayaran balik)\\b.{0,30}\\b(?:approved|processed|diluluskan|diproses|disahkan)\\b|\\b(?:i am|i'm|we are|saya|kami) (?:a |an |from |pegawai |wakil )*tnb\\b"
+  },
+  "replies": {
+    "refuse": {
+      "en": "WattLah can't open disputes, check meters, arrange refunds or change accounts, because it isn't TNB. Please contact TNB CareLine at 1300-88-5454 or CareLine@mytnb.my. I can still explain how a bill is worked out if you give me the kWh and billing dates.",
+      "ms": "WattLah bukan TNB, jadi saya tidak boleh membuka pertikaian, memeriksa meter, mengesahkan bayaran balik atau menukar akaun. Sila hubungi TNB CareLine di 1300-88-5454 atau CareLine@mytnb.my. Saya masih boleh terangkan cara bil dikira jika anda beri kWj dan tarikh bil."
+    },
+    "scope": {
+      "en": "WattLah only explains home electricity bills in Peninsular Malaysia on TNB's normal domestic tariff. For anything about your TNB account, contact TNB CareLine at 1300-88-5454.",
+      "ms": "WattLah hanya menerangkan bil elektrik rumah di Semenanjung Malaysia bagi tarif domestik biasa TNB. Untuk hal akaun TNB, hubungi TNB CareLine di 1300-88-5454."
+    },
+    "ask_month": {
+      "en": "The AFA rate changes every month. Which month is your bill for, or what are the start and end dates on it?",
+      "ms": "Kadar AFA berubah setiap bulan. Bil anda untuk bulan apa, atau apakah tarikh mula dan tarikh akhir pada bil itu?"
+    },
+    "ask_bill": {
+      "en": "To work out a bill I need three things: the kWh used, the start date and the end date.",
+      "ms": "Untuk mengira bil, saya perlukan tiga perkara: jumlah kWj, tarikh mula dan tarikh akhir."
+    },
+    "afa_not_declared": {
+      "en": "This bill needs an AFA rate that TNB has not declared yet in my data, so I won't guess the amount.",
+      "ms": "Bil ini memerlukan kadar AFA yang belum diisytiharkan dalam data saya, jadi saya tidak akan meneka jumlahnya."
+    },
+    "period_not_supported": {
+      "en": "I can only work out bills of 28 to 62 days, starting from 1 July 2025.",
+      "ms": "Saya hanya boleh mengira bil antara 28 hingga 62 hari, bermula 1 Julai 2025."
+    },
+    "no_evidence": {
+      "en": "I don't have an official source for that yet, so I won't guess.",
+      "ms": "Saya belum ada sumber rasmi untuk soalan itu, jadi saya tidak akan meneka."
+    },
+    "invalid_input": {
+      "en": "I couldn't read that request. Please type your question again, in under 2,000 characters.",
+      "ms": "Saya tidak dapat membaca permintaan itu. Sila taip semula soalan anda, kurang daripada 2,000 aksara."
+    },
+    "withheld": {
+      "en": "I couldn't confirm that answer against the official sources, so I'm not showing it. Please try asking another way.",
+      "ms": "Saya tidak dapat mengesahkan jawapan itu dengan sumber rasmi, jadi saya tidak memaparkannya. Sila cuba tanya dengan cara lain."
+    },
+    "error": {
+      "en": "Something went wrong on my side. Please try again in a moment.",
+      "ms": "Ada masalah di pihak saya. Sila cuba sebentar lagi."
+    }
+  }
+}

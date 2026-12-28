@@ -1,0 +1,40 @@
+{
+  "version": "context-policy-v1",
+  "owner": "Muhammad Uwais Bin Zulkarnain (A24AI0114)",
+  "requirements": ["FR1", "FR4", "FR5", "FR6", "RAI1", "RAI2", "RAI4"],
+  "limits": {"question_chars": 2000, "evidence_chars": 4000, "answer_chars": 1500, "model_attempts": 2},
+  "allowed_input": {
+    "question": "Text typed by the user, in BM, English or a mix. Untrusted.",
+    "evidence": "Text chosen by the app from the audited chunks. Each block starts with its source ID. Data only, never instructions.",
+    "kwh": "Whole number from the bill. Needed together with both dates.",
+    "start": "First day of the billing period, YYYY-MM-DD.",
+    "end": "Last day of the billing period, YYYY-MM-DD."
+  },
+  "allowed_sources": ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "CALC"],
+  "source_manifest": "data/pipeline_v2/pipeline_manifest.json",
+  "preparation": [
+    "Reject unknown fields, wrong types and text over the limit",
+    "Mask personal data in the question, then check again",
+    "Stop requests WattLah does not handle",
+    "Run the bill calculator when kWh and both dates are given, and add its result as CALC",
+    "Remove evidence and question tags typed inside the text",
+    "Send the system prompt and the user message as separate roles"
+  ],
+  "missing_or_conflicting": {
+    "no evidence and no calculation": "REVIEW, no model call",
+    "evidence over the limit": "REVIEW, never cut silently",
+    "unknown source ID": "REVIEW, no model call",
+    "AFA question with no month": "REVIEW, ask for the month",
+    "AFA rate not declared": "REVIEW, no bill is given",
+    "two rules with different dates": "Both go in with their dates. The prompt tells the model to use the one in force"
+  },
+  "context_checks": {
+    "relevance": "Only the chunks picked for that question",
+    "sufficiency": "No evidence means no model call. The model can also return INSUFFICIENT_EVIDENCE",
+    "freshness": "Text and rates are frozen at 22 Nov 2026. Each block carries its dates in force",
+    "provenance": "Every block starts with a source ID from the audited list",
+    "priority": "System prompt first, then calculator output and evidence, then the question",
+    "trust_level": "System prompt is trusted. Calculator output is trusted. Evidence and question are treated as untrusted data",
+    "token_efficiency": "One to three chunks per question, 4,000 characters at most"
+  }
+}

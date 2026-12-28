@@ -1,0 +1,47 @@
+{
+  "version": "integration-configs-v1",
+  "model": {
+    "provider": "groq",
+    "model_id": "openai/gpt-oss-120b",
+    "url": "https://api.groq.com/openai/v1/chat/completions",
+    "key_name": "GROQ_API_KEY",
+    "decision_record": "docs/week5_model_selection_decision_record.md",
+    "usd_per_million_tokens": {
+      "input": 0.33,
+      "output": 0.71
+    }
+  },
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "include_reasoning": false,
+    "timeout_seconds": 60
+  },
+  "configs": [
+    {
+      "id": "V1",
+      "name": "Basic",
+      "prompt_file": "prompts/week6_v1_basic.md",
+      "change": "Role, scope, and admit missing evidence",
+      "expectation": "Shortest and cheapest. May leave out the month or reply too long"
+    },
+    {
+      "id": "V2",
+      "name": "Explicit",
+      "prompt_file": "prompts/week6_v2_explicit.md",
+      "change": "V1 plus allowed and banned topics, evidence rules and output rules",
+      "expectation": "Clearer about months and figures, for more tokens"
+    },
+    {
+      "id": "V3",
+      "name": "Step by step",
+      "prompt_file": "prompts/week6_v3_decomposed.md",
+      "change": "V2 rules written as ordered checks, plus a check on which number is larger",
+      "expectation": "Should stop the reversed limit rule seen once in Week 5, for the most tokens"
+    }
+  ],
+  "promoted": null
+}

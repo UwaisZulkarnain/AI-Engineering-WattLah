@@ -1,0 +1,14 @@
+{
+  "version": "output-schema-v1",
+  "name": "wattlah_answer",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answer": {"type": "string"},
+      "status": {"type": "string", "enum": ["ANSWERED", "INSUFFICIENT_EVIDENCE", "REFUSED"]},
+      "source_refs": {"type": "array", "items": {"type": "string"}}
+    },
+    "required": ["answer", "status", "source_refs"],
+    "additionalProperties": false
+  }
+}
